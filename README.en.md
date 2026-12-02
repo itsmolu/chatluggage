@@ -6,7 +6,7 @@
 
 **Bring your Codex chat history from Windows to Mac.**
 
-[Getting started](#getting-started) · [Use cases](#use-cases) · [Features](#features) · [Migration flow](#migration-flow) · [Tech stack](#tech-stack) · [Project structure](#project-structure) · [MIT license](LICENSE)
+[Getting started](#getting-started) · [Use cases](#use-cases) · [Features](#features) · [Migration flow](#migration-flow) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Project structure](#project-structure) · [MIT license](LICENSE)
 
 </div>
 
@@ -80,6 +80,29 @@ flowchart TB
     command -->|User confirms and runs| apply
 ```
 
+## Architecture
+
+```mermaid
+flowchart TB
+    powershell["Windows · PowerShell"] --> cli["cli.py<br/>Command entry point"]
+    launcher["macOS · mac.sh"] -->|Launch Python| cli
+
+    cli -->|export| exporter["windows_export.py<br/>Prepare Windows data"]
+    cli -->|plan / apply / recover| workflow["migration_workflow.py<br/>Preview, backup, merge and recovery"]
+    cli -->|Interactive selection| selection["chat_selection.py<br/>Select chats by month or individually"]
+
+    workflow -->|plan / apply| proposal["history_migration.py<br/>Build merge proposal and map project paths"]
+    exporter --> schema["schema_compat.py<br/>SQLite schema and row compatibility"]
+    proposal --> schema
+
+    exporter -->|Read| source[("Windows Codex data")]
+    exporter -->|Create| bundle[("Migration ZIP")]
+    proposal -->|Read and validate| bundle
+    proposal -->|Take snapshot| target[("Mac Codex data")]
+    workflow -->|Write or restore| target
+    workflow -->|Save and read| backup[("Backups and recovery records")]
+```
+
 ## Tech stack
 
 | Area | Technology | How the project uses it |
@@ -92,13 +115,40 @@ flowchart TB
 
 ## Project structure
 
-| Location | Purpose |
-| --- | --- |
-| `cli.py` | Handles Windows export and Mac preview, merge, and recovery. |
-| `mac.sh` | Finds a suitable Python interpreter on Mac and launches `cli.py`. |
-| `docs/` | Usage, project path mapping, troubleshooting, and verification guides. |
-| `tests/` | Tests for export, merge, compatibility, and interruption recovery using fictional data. |
-| `tools/` | Build and check the download ZIP and run release verification. |
+```text
+chatluggage/
+├── cli.py                           # Command entry point on Windows and Mac
+├── mac.sh                           # Finds a suitable Python and launches cli.py
+├── windows_export.py                # Builds the migration ZIP from Windows Codex data
+├── migration_workflow.py            # Preview checks, backups, writes and recovery
+├── history_migration.py             # ZIP validation, merge proposal and path mapping
+├── chat_selection.py                # Browses and selects chats by month
+├── schema_compat.py                 # Checks and adapts SQLite table schemas
+├── platform_paths.py                # Windows long paths and temporary directories
+├── demo.py                          # Local demo with fictional data
+├── docs/                            # English guides and their Chinese counterparts
+│   ├── usage.en.md                  # Usage and troubleshooting
+│   ├── project-paths.en.md          # Project path mapping
+│   ├── full-rehearsal.en.md         # End-to-end rehearsal across both computers
+│   ├── mac-acceptance.en.md         # Automated acceptance checks on Mac
+│   ├── implementation-review.en.md  # Implementation review
+│   └── validation.en.md             # Verification results
+├── tests/                           # Regression tests
+│   ├── fixtures/                    # SQLite schema samples
+│   ├── test_compatibility.py
+│   ├── test_migration.py
+│   ├── test_native.py
+│   ├── test_python_entry.py
+│   ├── test_selection.py
+│   └── test_user_flow.py
+└── tools/                           # Release builds and acceptance checks
+    ├── accept_mac.py
+    ├── build_release.py
+    ├── check_release.py
+    ├── full_flow_fixture.py
+    ├── verify_compatibility.py
+    └── verify_installed_schema.py
+```
 
 ## Getting started
 
