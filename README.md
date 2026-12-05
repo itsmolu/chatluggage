@@ -6,7 +6,7 @@
 
 **把 Windows 上的 Codex 聊天历史带到 Mac。**
 
-[操作步骤](#操作步骤) · [使用场景](#使用场景) · [功能特性](#功能特性) · [迁移流程](#迁移流程) · [技术栈](#技术栈) · [项目结构](#项目结构) · [MIT 许可证](LICENSE)
+[操作步骤](#操作步骤) · [使用场景](#使用场景) · [功能特性](#功能特性) · [迁移流程](#迁移流程) · [系统架构](#系统架构) · [技术栈](#技术栈) · [项目结构](#项目结构) · [MIT 许可证](LICENSE)
 
 </div>
 
@@ -80,6 +80,29 @@ flowchart TB
     command -->|用户确认并执行| apply
 ```
 
+## 系统架构
+
+```mermaid
+flowchart TB
+    powershell["Windows · PowerShell"] --> cli["cli.py<br/>命令入口"]
+    launcher["macOS · mac.sh"] -->|启动 Python| cli
+
+    cli -->|export| exporter["windows_export.py<br/>整理 Windows 资料"]
+    cli -->|plan / apply / recover| workflow["migration_workflow.py<br/>预览、备份、合并与恢复"]
+    cli -->|交互选择| selection["chat_selection.py<br/>按月份和会话选择"]
+
+    workflow -->|plan / apply| proposal["history_migration.py<br/>合并方案与项目路径映射"]
+    exporter --> schema["schema_compat.py<br/>SQLite 结构与记录适配"]
+    proposal --> schema
+
+    exporter -->|读取| source[("Windows Codex 资料")]
+    exporter -->|生成| bundle[("迁移 ZIP")]
+    proposal -->|读取并校验| bundle
+    proposal -->|创建快照| target[("Mac Codex 资料")]
+    workflow -->|写入或还原| target
+    workflow -->|保存与读取| backup[("备份与恢复记录")]
+```
+
 ## 技术栈
 
 | 层面 | 技术 | 在项目中的用途 |
@@ -92,13 +115,40 @@ flowchart TB
 
 ## 项目结构
 
-| 位置 | 用途 |
-| --- | --- |
-| `cli.py` | Windows 导出入口，也负责处理 Mac 的预览、合并和恢复命令。 |
-| `mac.sh` | Mac 启动脚本，选择可用的 Python 后启动 `cli.py`。 |
-| `docs/` | 使用指南、项目路径映射、排障与验收说明。 |
-| `tests/` | 用虚构数据检查导出、合并、兼容性和中断恢复。 |
-| `tools/` | 构建和检查下载 ZIP，运行发布验收。 |
+```text
+chatluggage/
+├── cli.py                        # Windows 导出和 Mac 迁移的命令入口
+├── mac.sh                        # 查找可用的 Python 并启动 cli.py
+├── windows_export.py             # 从 Windows Codex 资料生成迁移 ZIP
+├── migration_workflow.py         # 预览校验、备份、写入和中断恢复
+├── history_migration.py          # 迁移包校验、合并方案和项目路径映射
+├── chat_selection.py             # 按月份浏览、筛选会话
+├── schema_compat.py              # 检查和适配 SQLite 表结构
+├── platform_paths.py             # Windows 长路径和临时目录
+├── demo.py                       # 使用虚构数据的本地演示
+├── docs/                         # 中文指南及对应的 .en.md 英文版
+│   ├── usage.md                  # 使用与排障
+│   ├── project-paths.md          # 项目路径映射
+│   ├── full-rehearsal.md         # 双机全流程验收
+│   ├── mac-acceptance.md         # Mac 自动验收
+│   ├── implementation-review.md  # 实现复核
+│   └── validation.md             # 实测记录
+├── tests/                        # 回归测试
+│   ├── fixtures/                 # SQLite 表结构样本
+│   ├── test_compatibility.py
+│   ├── test_migration.py
+│   ├── test_native.py
+│   ├── test_python_entry.py
+│   ├── test_selection.py
+│   └── test_user_flow.py
+└── tools/                        # 发布构建与验收工具
+    ├── accept_mac.py
+    ├── build_release.py
+    ├── check_release.py
+    ├── full_flow_fixture.py
+    ├── verify_compatibility.py
+    └── verify_installed_schema.py
+```
 
 ## 操作步骤
 
