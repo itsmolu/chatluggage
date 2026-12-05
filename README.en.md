@@ -6,7 +6,7 @@
 
 **Bring your Codex chat history from Windows to Mac.**
 
-[Getting started](#getting-started) · [Use cases](#use-cases) · [Features](#features) · [Migration flow](#migration-flow) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Project structure](#project-structure) · [MIT license](LICENSE)
+[Getting started](#getting-started) · [Use cases](#use-cases) · [Features](#features) · [Migration flow](#migration-flow) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Project structure](#project-structure) · [Contributing](#contributing) · [MIT license](LICENSE)
 
 </div>
 
@@ -224,4 +224,24 @@ When you see **合并完成** (merge complete), keep the backup shown in the out
 
 If merging is interrupted, follow the prompt to run `recover` for an unfinished installation. A completed merge cannot be undone with `recover`. [Recover after an interruption](docs/usage.en.md#recover-after-an-interrupted-merge)
 
-For development, testing, and packaging instructions, see the [contributing guide](CONTRIBUTING.en.md).
+## Contributing
+
+Bug fixes, regression tests, and documentation improvements are welcome. If a change affects the migration ZIP format, database compatibility, project path mapping, or interruption recovery, explain which existing migration scenarios it affects in your PR.
+
+### AI-assisted development
+
+You can use AI to help read code, draft implementations, write tests, and edit documentation. As the contributor, you are responsible for checking the final changes, understanding what the implementation and tests do, and addressing issues raised in review.
+
+### Submitting a PR and getting approval
+
+In your PR, explain why you made the change, how you tested it, and what the results were. For platform-specific changes, list the systems and scenarios you tested and identify any gaps. If you used AI, describe which files or tasks it helped with and how you checked its output.
+
+For a path mapping change, you might write “AI drafted the project path mapping tests. I checked the fictional inputs and expected results, then ran `python -B -m unittest tests.test_migration` on Windows.”
+
+**Every PR requires human review and explicit approval from a project maintainer before it can be merged.**
+
+### Test data and privacy
+
+Use fictional chats and project paths when reproducing issues, writing tests, or giving AI tools examples. Keep real chat histories, Codex databases, migration ZIPs, backups, and credentials on your machine. Replace usernames and sensitive paths with placeholders before sharing logs.
+
+For submission steps, test commands, and instructions for building the download ZIP, see the [contributing guide](CONTRIBUTING.en.md).
