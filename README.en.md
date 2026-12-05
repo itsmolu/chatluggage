@@ -2,6 +2,13 @@
 
 # ChatLuggage
 
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](docs/usage.en.md#check-python)
+[![SQLite 3.41.0+](https://img.shields.io/badge/SQLite-3.41.0%2B-003B57?logo=sqlite&logoColor=white)](docs/usage.en.md#check-python)
+[![Windows PowerShell](https://img.shields.io/badge/Windows-PowerShell-31589B)](#tech-stack)
+[![macOS Bash](https://img.shields.io/badge/macOS-Bash-326B1B?logo=gnubash&logoColor=white)](#tech-stack)
+[![JSONL](https://img.shields.io/badge/Format-JSONL-654A86?logo=json&logoColor=white)](#tech-stack)
+[![Windows → macOS](https://img.shields.io/badge/Migration-Windows%20%E2%86%92%20macOS-16607C)](#migration-flow)
+
 [简体中文](README.md) · **English**
 
 **Bring your Codex chat history from Windows to Mac.**

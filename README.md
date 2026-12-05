@@ -2,6 +2,13 @@
 
 # ChatLuggage
 
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](docs/usage.md#检查-python)
+[![SQLite 3.41.0+](https://img.shields.io/badge/SQLite-3.41.0%2B-003B57?logo=sqlite&logoColor=white)](docs/usage.md#检查-python)
+[![Windows PowerShell](https://img.shields.io/badge/Windows-PowerShell-31589B)](#技术栈)
+[![macOS Bash](https://img.shields.io/badge/macOS-Bash-326B1B?logo=gnubash&logoColor=white)](#技术栈)
+[![JSONL](https://img.shields.io/badge/Format-JSONL-654A86?logo=json&logoColor=white)](#技术栈)
+[![Windows → macOS](https://img.shields.io/badge/Migration-Windows%20%E2%86%92%20macOS-16607C)](#迁移流程)
+
 **简体中文** · [English](README.en.md)
 
 **把 Windows 上的 Codex 聊天历史带到 Mac。**
