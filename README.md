@@ -44,7 +44,12 @@
 
 ## 迁移流程
 
-```mermaid
+![迁移流程。Windows 导出迁移包，Mac 预览并选择聊天，确认后备份和合并，必要时恢复。](docs/diagrams/migration-flow.svg)
+
+<details>
+<summary>查看迁移流程的 Mermaid 源码</summary>
+
+```text
 flowchart TB
     subgraph windows["Windows · 导出"]
         source[("Codex 本地资料<br/>状态库、历史库和会话文件")]
@@ -87,9 +92,16 @@ flowchart TB
     command -->|用户确认并执行| apply
 ```
 
+</details>
+
 ## 系统架构
 
-```mermaid
+![系统架构。Windows 和 macOS 的命令入口调用导出、预览、合并与恢复模块，处理本地 Codex 资料和迁移包。](docs/diagrams/architecture.svg)
+
+<details>
+<summary>查看系统架构的 Mermaid 源码</summary>
+
+```text
 flowchart TB
     powershell["Windows · PowerShell"] --> cli["cli.py<br/>命令入口"]
     launcher["macOS · mac.sh"] -->|启动 Python| cli
@@ -109,6 +121,8 @@ flowchart TB
     workflow -->|写入或还原| target
     workflow -->|保存与读取| backup[("备份与恢复记录")]
 ```
+
+</details>
 
 ## 技术栈
 

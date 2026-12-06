@@ -44,7 +44,12 @@ ChatLuggage merges local Codex chats and project associations from Windows into 
 
 ## Migration flow
 
-```mermaid
+![Migration flow. Export on Windows, preview and select chats on Mac, then confirm to back up and merge. Recover if needed.](docs/diagrams/migration-flow.en.svg)
+
+<details>
+<summary>View the migration flow Mermaid source</summary>
+
+```text
 flowchart TB
     subgraph windows["Windows · Export"]
         source[("Local Codex data<br/>State and history databases and session files")]
@@ -87,9 +92,16 @@ flowchart TB
     command -->|User confirms and runs| apply
 ```
 
+</details>
+
 ## Architecture
 
-```mermaid
+![Architecture. Windows and macOS commands call modules that export, preview, merge, and recover local Codex data and migration ZIPs.](docs/diagrams/architecture.en.svg)
+
+<details>
+<summary>View the architecture diagram Mermaid source</summary>
+
+```text
 flowchart TB
     powershell["Windows · PowerShell"] --> cli["cli.py<br/>Command entry point"]
     launcher["macOS · mac.sh"] -->|Launch Python| cli
@@ -109,6 +121,8 @@ flowchart TB
     workflow -->|Write or restore| target
     workflow -->|Save and read| backup[("Backups and recovery records")]
 ```
+
+</details>
 
 ## Tech stack
 

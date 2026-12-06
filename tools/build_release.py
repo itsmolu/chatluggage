@@ -29,6 +29,8 @@ FILES = (
     'docs/mac-acceptance.md', 'docs/mac-acceptance.en.md',
     'docs/full-rehearsal.md', 'docs/full-rehearsal.en.md',
     'docs/implementation-review.md', 'docs/implementation-review.en.md',
+    'docs/diagrams/migration-flow.svg', 'docs/diagrams/migration-flow.en.svg',
+    'docs/diagrams/architecture.svg', 'docs/diagrams/architecture.en.svg',
 )
 
 
